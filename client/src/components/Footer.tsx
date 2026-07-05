@@ -5,7 +5,7 @@ const Footer = () => {
     return (
         <footer className="bg-card/50 backdrop-blur-lg border-t border-white/10 py-12 px-6 z-10 relative">
             <div className="container mx-auto">
-                <div className="grid md:grid-cols-4 gap-8 mb-8">
+                <div className="grid md:grid-cols-[2fr_1fr_1fr] gap-8 mb-8 w-full">
                     <div className="space-y-4">
                         <div className="flex items-center gap-2">
                             <img src="/logo.png" alt="YouthHackKC Logo" className="w-8 h-8 object-contain" />
@@ -14,15 +14,6 @@ const Footer = () => {
                         <p className="text-sm text-muted-foreground">
                             Empowering Kansas City's next generation of tech leaders through accessible CS education.
                         </p>
-                    </div>
-
-                    <div>
-                        <h4 className="font-heading font-semibold mb-4 text-foreground">Programs</h4>
-                        <ul className="space-y-2 text-sm text-muted-foreground">
-                            <li><Link to="/opportunities" className="hover:text-primary transition-colors">Hackathons</Link></li>
-                            <li><Link to="/opportunities" className="hover:text-primary transition-colors">Workshops</Link></li>
-                            <li><Link to="/opportunities" className="hover:text-primary transition-colors">Tutoring</Link></li>
-                        </ul>
                     </div>
 
                     <div>
