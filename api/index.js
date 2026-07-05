@@ -54,4 +54,24 @@ app.post('/api/contact', async (req, res) => {
   }
 });
 
+app.get('/api/hcb/donations', async (req, res) => {
+  try {
+    const response = await fetch('https://hcb.hackclub.com/api/v3/organizations/youthhackkc/donations', {
+      headers: {
+        Accept: 'application/json',
+      },
+    });
+
+    if (!response.ok) {
+      return res.status(response.status).json({ error: 'Failed to fetch Hack Club Bank donations' });
+    }
+
+    const donations = await response.json();
+    res.status(200).json(donations);
+  } catch (err) {
+    console.error('Error fetching HCB donations:', err);
+    res.status(500).json({ error: 'Failed to fetch Hack Club Bank donations' });
+  }
+});
+
 module.exports = app;

@@ -8,6 +8,13 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    proxy: {
+      "/api/hcb/donations": {
+        target: "https://hcb.hackclub.com",
+        changeOrigin: true,
+        rewrite: () => "/api/v3/organizations/youthhackkc/donations",
+      },
+    },
   },
   plugins: [react()],
   resolve: {
