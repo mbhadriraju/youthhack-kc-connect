@@ -26,7 +26,7 @@ type DonorSummary = {
     latestDate: string;
 };
 
-const donationGoalCents = 200000;
+const donationGoalCents = 500000;
 const donorsPerPage = 5;
 
 const formatCurrency = (amountCents: number) =>
