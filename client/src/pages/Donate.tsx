@@ -62,7 +62,7 @@ const Donate = () => {
     });
 
     const depositedDonations = useMemo(
-        () => donations.filter((donation) => donation.status === "deposited"),
+        () => donations.filter((donation) => donation.status === "deposited" || donation.status === "in_transit"),
         [donations],
     );
 
@@ -144,7 +144,7 @@ const Donate = () => {
                                     Summer 2026 fundraising
                                 </div>
                                 <div className="mt-2 text-4xl font-heading font-bold">
-                                    {!isLoading && !isError ? formatCurrency(totalRaisedCents) : "$230"}
+                                    {!isLoading && !isError ? formatCurrency(totalRaisedCents) : "$0"}
                                 </div>
                                 <p className="text-sm text-muted-foreground">
                                     raised toward {formatCurrency(donationGoalCents)}
