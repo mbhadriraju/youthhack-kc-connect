@@ -79,7 +79,7 @@ const Contact = () => {
 
                     <div className="bg-card/30 rounded-xl p-6 border border-white/5">
                         <p className="text-sm italic text-muted-foreground">
-                            "Expanding access vs. computer science education for middle and high school students."
+                            "Expanding access to tech and entrepreneurship education for middle and high school students."
                         </p>
                     </div>
                 </div>

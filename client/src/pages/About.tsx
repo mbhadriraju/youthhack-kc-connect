@@ -11,10 +11,10 @@ const About = () => {
                     Our <span className="bg-primary bg-clip-text text-transparent">Mission</span>
                 </h1>
                 <p className="text-xl md:text-2xl text-muted-foreground font-body leading-relaxed">
-                    YouthHackKC goes beyond learning to code, focusing more on learning to build impactful solutions to meaningful problems. We are bridging the gap in computer science education for K-12 students in Kansas City.
+                    YouthHackKC goes beyond learning to code, focusing more on learning to build impactful solutions to meaningful problems. We are bridging the gap in tech and entrepreneurship education for K-12 students in Kansas City.
                 </p>
                 <p className="text-l md:text-xl text-muted-foreground font-body leading-relaxed">
-                    Madhava and Smayan noticed that nearly every single hackathon in the KCMO area was limited to college students, leaving a huge gap in the market for high schoolers looking to explore computer science and innovation. Madhava and Smayan seek to bridge that gap through YouthHackKC.
+                    Madhava and Smayan noticed that nearly every single hackathon in the KCMO area was limited to college students, leaving a huge gap in the market for high schoolers looking to explore tech and innovation. Madhava and Smayan seek to bridge that gap through YouthHackKC.
                 </p>
             </section>
 
