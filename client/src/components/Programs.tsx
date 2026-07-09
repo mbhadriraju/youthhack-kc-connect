@@ -28,7 +28,7 @@ const programs = [
 
 const Programs = () => {
   return (
-    <section className="py-24 px-6 relative overflow-hidden">
+    <section className="pt-20 px-6 relative overflow-hidden">
       {/* Background Elements */}
       <div className="container mx-auto relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4 animate-fade-in">
