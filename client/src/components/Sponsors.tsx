@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Heart } from "lucide-react";
 
 const sponsors = [
-    { name: "Garmin", src: "/sponsors/garmin.png", url: "https://garmin.com" },
+    //{ name: "Garmin", src: "/sponsors/garmin.png", url: "https://garmin.com" },
     { name: "Rebulk", src: "/sponsors/rebulk.png", url: "https://rebulk.com" },
 ];
 
