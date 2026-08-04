@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { ArrowUpRight, Building2, ChefHat, Gamepad2, HeartPulse, Lightbulb, Network, Trophy } from "lucide-react";
 
@@ -8,7 +9,7 @@ const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSeS4aWrOQjQUEACrqcuovw
 const trackCards = [
     {
         title: "Fintech Track",
-        sponsor: "Likely sponsored by C2FO",
+        sponsor: "Building a technical solution to a financial proble",
         icon: Building2,
         description: "Build financial tools, payment experiences, and practical software for the future of money.",
         accent: "primary",
@@ -36,7 +37,7 @@ const trackCards = [
     },
 ];
 
-const sponsorNames = ["Garmin", "T-Mobile", "C2FO", "and more tech and finance companies in the KCMO area"];
+const sponsorNames = ["Garmin", "Rebulk", "Sohum Systems LLC", "and more tech and finance companies in the KCMO area"];
 
 const HackathonS26 = () => {
     return (
@@ -50,15 +51,11 @@ const HackathonS26 = () => {
                 </h1>
                 <p className="text-xl md:text-2xl text-muted-foreground font-body leading-relaxed max-w-3xl mx-auto">
                     Our next hackathon is shaping up to be our biggest yet, with pending sponsorships from Garmin, T-Mobile, C2FO, and more tech and finance companies in the KCMO area.
+                    <br></br><br></br>
+                    Date: 08/15/2026
+                    <br></br>
+                    Venue: Olathe Health Education Center
                 </p>
-
-                <div className="flex flex-wrap justify-center gap-3 pt-2">
-                    {sponsorNames.map((sponsor) => (
-                        <Badge key={sponsor} variant="secondary" className="bg-white/5 text-foreground border-white/10 px-4 py-2">
-                            {sponsor}
-                        </Badge>
-                    ))}
-                </div>
             </section>
 
             <section className="grid md:grid-cols-3 gap-6">
@@ -92,7 +89,50 @@ const HackathonS26 = () => {
                     </CardContent>
                 </Card>
             </section>
-
+            <section>
+                <Accordion type="single" collapsible className="w-full">
+                    <AccordionItem value="item-1">
+                        <AccordionTrigger>
+                            What is a Hackathon?
+                        </AccordionTrigger>
+                        <AccordionContent>
+                            A hackathon is an event where students form teams of 3-5 participants to come up with an innovative solution to a real world problem outlined at the start of the event. Teams can compete in one of many tracks, or specific problem areas. Teams will develop a prototype and a pitch for their product and will be judged by industry experts.<br></br><br></br>During the event, there will be a couple of workshops, that allow students to learn more about app-building, entrepreneurship, and can serve as great networking opportunities. Specifically, there will be a beginner workshop at the start of the event that is perfect for students who are unsure about hackathons or programming in general.<br></br><br></br>There will also be food and cash prizes!
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="item-2">
+                        <AccordionTrigger>
+                            Who should compete? How do I know if this event is right for me?
+                        </AccordionTrigger>
+                        <AccordionContent>
+                            We welcome all middle and high schoolers regardless of interest or skill level. Hackathons are not just computer science competitions; they allow students with all sorts of interests, from history to medicine to business, to explore how they can apply those interests to address real world problems. Hackathons are also a great way to learn foundational AI and programming skills, to meet other students with diverse interests, and to connect with industry experts.
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="item-3">
+                        <AccordionTrigger>
+                            When is the Event? Where is it?
+                        </AccordionTrigger>
+                        <AccordionContent>
+                            The hackathon will take place on Saturday, August 15th, 2026 at the Olathe Health Education Center from 08:00 AM to 06:00 PM.
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="item-4">
+                        <AccordionTrigger>
+                            Can I use AI?
+                        </AccordionTrigger>
+                        <AccordionContent>
+                            Yes! We highly encourage students to leverage AI to help them build their projects. It can significantly expedite the development process, and it's very challenging to build a high-quality prototype in 10 hours without AI. However, it's important to note that AI makes mistakes and the user should still understand their core product and tech stack. It should also not replace the ideation and creativity of the team. Students should be able to explain their product and how it works, even if they used AI to help build it.
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="item-5">
+                        <AccordionTrigger>
+                            I've never competed in a hackathon or never coded before. Is this event right for me?
+                        </AccordionTrigger>
+                        <AccordionContent>
+                            As this is our first large-scale hackathon, and one of the very first high school hackathons in the Greater Kansas City area, our event is specifically targeted toward beginners and nontechnical students. We want to make sure that all students feel welcome and supported, and that they have a great experience at our event.
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
+            </section>
             <section className="grid xl:grid-cols-[minmax(0,1fr)_minmax(800px,800px)] gap-8 items-start">
                 <div className="space-y-10">
                     <div className="text-center max-w-3xl mx-auto space-y-4 lg:text-left lg:mx-0">
