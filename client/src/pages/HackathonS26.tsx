@@ -54,6 +54,8 @@ const HackathonS26 = () => {
                     <br></br><br></br>
                     Date: 08/15/2026
                     <br></br>
+                    Time: 08:00 AM - 06:00 PM
+                    <br></br>
                     Venue: Olathe Health Education Center
                 </p>
             </section>
