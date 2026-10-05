@@ -1,0 +1,375 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Sans:wght@900&display=swap");
+
+.space-apps-page {
+    --space-apps-deep: #07173f;
+    --space-apps-electric: #0042a6;
+    --space-apps-yellow: #eafe07;
+    margin-top: -5rem;
+    background: #fff;
+    color: var(--space-apps-deep);
+    font-family: "Fira Sans", sans-serif;
+    font-weight: 900;
+}
+
+body:has(.space-apps-page) header a[href="/nasahackathon"] {
+    color: #eafe07;
+    background: rgb(255 255 255 / 8%);
+}
+
+.space-apps-page h1,
+.space-apps-page h2,
+.space-apps-page h3 {
+    font-family: "Fira Sans", sans-serif;
+    font-weight: 900;
+}
+
+.space-apps-shell {
+    width: min(100% - 3rem, 76rem);
+    margin-inline: auto;
+}
+
+.space-apps-hero {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(135deg, var(--space-apps-electric) 0%, var(--space-apps-deep) 100%);
+}
+
+.space-apps-hero-pattern {
+    position: absolute;
+    inset: 0;
+    background: url("/background_pattern.png") center / cover no-repeat;
+    filter: invert(1) brightness(10);
+    mix-blend-mode: screen;
+    opacity: .25;
+    pointer-events: none;
+}
+
+.space-apps-hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    min-height: 43rem;
+    padding-block: clamp(9rem, 14vw, 12rem) clamp(5rem, 8vw, 8rem);
+}
+
+.space-apps-hero-copy {
+    max-width: 43rem;
+}
+
+.space-apps-eyebrow {
+    margin: 0;
+    font-size: .875rem;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.space-apps-hero .space-apps-eyebrow {
+    color: #fff;
+}
+
+.space-apps-hero h1 {
+    margin: 1.5rem 0 0;
+    font-size: clamp(3rem, 4.4vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -.025em;
+    text-transform: uppercase;
+}
+
+.space-apps-intro {
+    max-width: 36rem;
+    margin: 2rem 0 0;
+    font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+    line-height: 1.55;
+}
+
+.space-apps-hero-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 2rem;
+    margin-top: 2.25rem;
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+.space-apps-hero-details span {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+}
+
+.space-apps-hero-details svg {
+    color: var(--space-apps-yellow);
+}
+
+.space-apps-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    min-height: 3.5rem;
+    padding: .85rem 1.5rem;
+    border: 2px solid var(--space-apps-yellow);
+    border-radius: .25rem;
+    background: var(--space-apps-yellow);
+    color: var(--space-apps-deep);
+    font-size: 1.125rem;
+    font-weight: 900;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.space-apps-button:hover {
+    border-color: #fff;
+    background: #fff;
+    transform: translateY(-2px);
+}
+
+.space-apps-button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+}
+
+.space-apps-hero .space-apps-button {
+    margin-top: 2.5rem;
+}
+
+.space-apps-logo-frame {
+    display: grid;
+    place-items: center;
+    width: min(100%, 27rem);
+    justify-self: end;
+    background: var(--space-apps-deep);
+}
+
+.space-apps-logo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.space-apps-schedule {
+    padding-block: clamp(5rem, 8vw, 8rem);
+    background: #fff;
+}
+
+.space-apps-section-heading {
+    max-width: 44rem;
+}
+
+.space-apps-section-heading .space-apps-eyebrow,
+.space-apps-partners .space-apps-eyebrow {
+    color: var(--space-apps-electric);
+}
+
+.space-apps-section-heading h2,
+.space-apps-partners h2,
+.space-apps-register h2 {
+    margin: .75rem 0 0;
+    font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+    line-height: 1.06;
+    letter-spacing: -.035em;
+    text-transform: uppercase;
+}
+
+.space-apps-section-heading > p:last-child {
+    margin: 1.25rem 0 0;
+    font-size: 1.25rem;
+    line-height: 1.5;
+}
+
+.space-apps-schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 5vw, 5rem);
+    margin-top: 4rem;
+}
+
+.space-apps-day {
+    border-top: 4px solid var(--space-apps-electric);
+    padding-top: 1.5rem;
+}
+
+.space-apps-day-heading {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 7rem;
+}
+
+.space-apps-day-number {
+    flex: none;
+    color: var(--space-apps-electric);
+    font-family: "Fira Sans", sans-serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1;
+}
+
+.space-apps-day-heading p {
+    margin: 0 0 .4rem;
+    color: var(--space-apps-electric);
+    font-weight: 900;
+}
+
+.space-apps-day h3 {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    line-height: 1.1;
+}
+
+.space-apps-day dl {
+    margin: 1.25rem 0 0;
+}
+
+.space-apps-schedule-row {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid #d7e2f4;
+}
+
+.space-apps-schedule-row dt {
+    font-weight: 900;
+}
+
+.space-apps-schedule-row dd {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.space-apps-partners {
+    padding-block: clamp(5rem, 8vw, 8rem);
+    background: #fff;
+}
+
+.space-apps-partners-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+}
+
+.space-apps-partners-copy > p:last-child {
+    max-width: 29rem;
+    margin: 1.5rem 0 0;
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+.space-apps-partner-logos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.space-apps-partner {
+    text-align: center;
+}
+
+.space-apps-partner-image {
+    display: grid;
+    place-items: center;
+    min-height: 13rem;
+    padding: 1rem;
+}
+
+.space-apps-partner-image-yhkc {
+    background: #000;
+}
+
+.space-apps-partner-image-kumc {
+    background: #fff;
+}
+
+.space-apps-partner-image img {
+    display: block;
+    width: min(100%, 11rem);
+    height: 11rem;
+    object-fit: contain;
+}
+
+.space-apps-partner p {
+    margin: 1rem 0 0;
+    font-weight: 900;
+}
+
+.space-apps-register {
+    padding-block: clamp(4.5rem, 7vw, 7rem);
+    color: #fff;
+    background: linear-gradient(135deg, var(--space-apps-electric) 0%, var(--space-apps-deep) 100%);
+}
+
+.space-apps-register-grid {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.space-apps-register h2 {
+    max-width: 13ch;
+}
+
+@media (max-width: 800px) {
+    .space-apps-hero-grid,
+    .space-apps-partners-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .space-apps-hero-grid {
+        padding-top: 9rem;
+    }
+
+    .space-apps-logo-frame {
+        width: min(100%, 26rem);
+        justify-self: center;
+        margin-inline: auto;
+    }
+
+    .space-apps-schedule-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .space-apps-shell {
+        width: min(100% - 2.5rem, 76rem);
+    }
+
+    .space-apps-hero h1 {
+        font-size: clamp(2.75rem, 11vw, 4rem);
+    }
+
+    .space-apps-hero-details {
+        display: grid;
+    }
+
+    .space-apps-schedule-row {
+        grid-template-columns: 1fr;
+        gap: .25rem;
+    }
+
+    .space-apps-partner-logos {
+        gap: .75rem;
+    }
+
+    .space-apps-partner-image {
+        min-height: 9rem;
+        padding: .5rem;
+    }
+
+    .space-apps-partner-image img {
+        height: 8rem;
+    }
+
+    .space-apps-register-grid {
+        display: grid;
+    }
+}

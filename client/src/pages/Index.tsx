@@ -7,7 +7,7 @@ const Index = () => {
     <div className="space-y-20 pb-20">
       <Hero />
       <Programs />
-      <Sponsors />
+      <Sponsors title="Our Sponsors"/>
     </div>
   );
 };

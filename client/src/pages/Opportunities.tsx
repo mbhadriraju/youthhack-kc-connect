@@ -80,31 +80,34 @@ const Opportunities = () => {
                         </div>
                     </CardContent>
                     <CardFooter>
-                        <Button onClick={scrollToTutoring} className="w-full group-hover:bg-accent group-hover:text-white transition-colors">
+                        <Button onClick={scrollToTutoring} className="w-full">
                             Book a Session
                         </Button>
                     </CardFooter>
                 </Card>
 
-                {/* Hackathon X26 (Upcoming) */}
+                {/* Hackathon S26 */}
                 <Card className="bg-card/50 backdrop-blur-sm border-primary/20 overflow-hidden flex flex-col hover:border-primary transition-all duration-300 hover:shadow-glow group animate-slide-up relative" style={{ animationDelay: '0.6s' }}>
                     <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-accent opacity-20 group-hover:opacity-40 blur transition duration-500"></div>
                     <div className="relative h-full flex flex-col bg-card/90 backdrop-blur-sm">
-                        <div className="aspect-video relative overflow-hidden bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                            <Trophy className="w-16 h-16 text-primary-glow animate-pulse" />
-                            <div className="absolute top-2 right-2 bg-primary text-white text-xs px-2 py-1 rounded-full font-bold">
-                                Upcoming
-                            </div>
+                        <img
+                            src="/Hackathon_S26/IMG_2875.png"
+                            alt="YouthHackKC S26"
+                            className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-500"
+                        />
+                        <div className="absolute top-2 right-2 bg-black/60 backdrop-blur-md text-white text-xs px-2 py-1 rounded-full">
+                            Completed
                         </div>
                         <CardHeader>
                             <CardTitle className="text-2xl font-heading">YouthHackKC S26</CardTitle>
                             <CardDescription className="flex items-center gap-2">
-                                <Calendar className="w-4 h-4" /> Summer 2026
+                                <Calendar className="w-4 h-4" /> Aug 15th, 2026
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4 flex-grow">
                             <p className="text-muted-foreground text-sm font-body">
-                                Our biggest event yet! Featuring prizes, free food, and investor + engineer judging panel.
+                                Our biggest event yet! It was a huge success, as we had students from all over the Kansas City area come together to learn, build, and compete in a 10-hour hackathon!
+                                <br></br><br></br>Congrats to "Team BG" for winning 1st place with "Protein Explore"!
                             </p>
                             <div className="space-y-2">
                                 <div className="flex items-center gap-2 text-sm text-primary-glow font-medium">
@@ -118,12 +121,10 @@ const Opportunities = () => {
                             </div>
                         </CardContent>
                         <a
-                            href="https://docs.google.com/forms/d/e/1FAIpQLSdVWB47-iRglZdsLYqZihl2gra4Z4TZfKVvQKH0byL70CfArg/viewform"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href="/hackathon-s26"
                             className="w-full p-4 py-6">
-                            <Button className="w-full group-hover:text-white transition-colors">
-                                Register for Hackathon
+                            <Button className="w-full">
+                                Learn More
                             </Button>
                         </a>
                     </div>

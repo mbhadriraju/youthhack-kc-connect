@@ -11,6 +11,7 @@ import HackathonS26 from "./pages/HackathonS26";
 import Support from "./pages/Support";
 import Donate from "./pages/Donate";
 import Contact from "./pages/Contact";
+import NASAHackathon from "./pages/NASAHackathon";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import NotFound from "./pages/NotFound";
 
@@ -29,6 +30,7 @@ const App = () => (
             <Route path="/opportunities" element={<Opportunities />} />
             <Route path="/hackathon-s26" element={<HackathonS26 />} />
             <Route path="/support" element={<Support />} />
+            <Route path="/nasahackathon" element={<NASAHackathon />} />
             <Route path="/donate" element={<Donate />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />

@@ -8,12 +8,12 @@ const sponsors = [
     { name: "Sohum Systems", src: "/sponsors/sohum.png", url: "https://sohumsystems.com" },
 ];
 
-const Sponsors = () => {
+const Sponsors = ({ title }) => {
     return (
         <section className="py-20 px-6 relative overflow-hidden">
             <div className="container mx-auto relative z-10 text-center space-y-8 animate-fade-in">
                 <h2 className="text-4xl md:text-5xl font-heading font-bold">
-                    Our <span className="bg-primary bg-clip-text text-transparent">Sponsors</span>
+                    {title || "Our Sponsors"}
                 </h2>
 
                 <div className="flex flex-wrap items-center justify-center gap-10 md:gap-16 py-6">

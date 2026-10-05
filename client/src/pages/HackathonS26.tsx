@@ -1,213 +1,229 @@
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+import Sponsors from "@/components/Sponsors";
 import { Badge } from "@/components/ui/badge";
-import { ArrowUpRight, Building2, ChefHat, Gamepad2, HeartPulse, Lightbulb, Network, Trophy } from "lucide-react";
-
-const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSeS4aWrOQjQUEACrqcuovwTY-zl1yDFqPy88zEqvM-heyp1sg/viewform?usp=sharing&ouid=104566685506387611880";
+import {
+    Building2, BriefcaseBusiness, ChevronLeft, ChevronRight,
+    HeartPulse, Lightbulb, Trophy,
+} from "lucide-react";
 
 const trackCards = [
     {
         title: "Fintech Track",
-        sponsor: "Building a technical solution to a financial proble",
+        sponsor: "Financial technology and innovation",
         icon: Building2,
-        description: "Build financial tools, payment experiences, and practical software for the future of money.",
+        description: "Participants built technical solutions to financial problems, exploring tools, platforms, and practical software for the future of finance.",
         accent: "primary",
     },
     {
         title: "Biotech Track",
         sponsor: "Research-driven and innovation-focused",
         icon: Lightbulb,
-        description: "Explore health, biology, and science-backed ideas that solve real-world problems.",
+        description: "Participants explored health, biology, and science-backed ideas to address real-world problems.",
         accent: "accent",
     },
     {
-        title: "Productivity / Fitness Track",
+        title: "Wellness Track",
         sponsor: "Sponsored by Garmin",
         icon: HeartPulse,
-        description: "Create apps and tools that improve movement, health, focus, and everyday efficiency.",
+        description: "Participants created apps and tools focused on movement, health, focus, and everyday wellness.",
         accent: "primary",
     },
     {
-        title: "Pitch Track",
-        sponsor: "For no-code builders and idea-first teams",
-        icon: Gamepad2,
-        description: "Bring your best concept, outline the product, and pitch it with confidence.",
+        title: "Business Operations Track",
+        sponsor: "Sponsored by Rebulk",
+        icon: BriefcaseBusiness,
+        description: "Participants built business-focused solutions addressing real operational challenges faced by organizations.",
         accent: "accent",
     },
 ];
 
-const sponsorNames = ["Garmin", "Rebulk", "Sohum Systems LLC", "and more tech and finance companies in the KCMO area"];
+// Team names, projects, and prizes are taken from award slides 15–17.
+const winnerCards = [
+    {
+        place: "1st Place",
+        title: "Team BG",
+        project: "Protein Explore",
+        prize: "$400 prize",
+        description: "Team BG earned the first-place grand award with Protein Explore.",
+        accent: "primary",
+    },
+    {
+        place: "2nd Place",
+        title: "The Chefs",
+        project: "LocalMesh",
+        prize: "$300 prize",
+        description: "The Chefs earned the second-place grand award with LocalMesh.",
+        accent: "accent",
+    },
+    {
+        place: "3rd Place",
+        title: "Apple",
+        project: "Reset",
+        prize: "$200 prize",
+        description: "Apple earned the third-place grand award with Reset.",
+        accent: "primary",
+    },
+];
 
-const HackathonS26 = () => {
+const sponsorNames = ["Garmin", "Rebulk", "Sohum Systems LLC"];
+
+const eventPhotos = [
+    "IMG_2875.png",
+    "IMG_2906.png",
+    "IMG_2910.png",
+    "IMG_2932.png",
+    "IMG_2937.png",
+    "IMG_2938.png",
+    "IMG_2939.png",
+    "IMG_2941.png",
+    "IMG_2946.png",
+    "IMG_2950.png",
+].map((filename) => `/Hackathon_S26/${filename}`);
+
+const EventGallery = () => {
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const [failedImages, setFailedImages] = useState<string[]>([]);
+    const currentPhoto = eventPhotos[currentIndex];
+
+    const showPhoto = (index: number) => {
+        setCurrentIndex((index + eventPhotos.length) % eventPhotos.length);
+    };
+
+    const markImageFailed = (src: string) => {
+        setFailedImages((images) => images.includes(src) ? images : [...images, src]);
+    };
+
+    const controlClass = "flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+
     return (
-        <div className="container mx-auto px-6 py-12 space-y-20">
-            <section className="text-center max-w-5xl mx-auto space-y-6 animate-fade-in">
-                <Badge variant="outline" className="mx-auto border-primary/30 text-primary-glow px-4 py-1 text-sm">
-                    Summer 2026 Hackathon
-                </Badge>
-                <h1 className="text-5xl md:text-7xl font-heading font-bold leading-tight">
-                    YouthHackKC <span className="bg-primary bg-clip-text text-transparent">S26</span>
-                </h1>
-                <p className="text-xl md:text-2xl text-muted-foreground font-body leading-relaxed max-w-3xl mx-auto">
-                    Our next hackathon is shaping up to be our biggest yet, with pending sponsorships from Garmin, T-Mobile, C2FO, and more tech and finance companies in the KCMO area.
-                    <br></br><br></br>
-                    Date: 08/15/2026
-                    <br></br>
-                    Time: 08:00 AM - 06:00 PM
-                    <br></br>
-                    Venue: Olathe Health Education Center
-                </p>
-            </section>
-
-            <section className="grid md:grid-cols-3 gap-6">
-                <Card className="bg-card/50 backdrop-blur-sm border-white/10 hover:border-primary/40 transition-all duration-300 animate-slide-up" style={{ animationDelay: "0.15s" }}>
-                    <CardContent className="p-8 space-y-4 text-center">
-                        <div className="w-14 h-14 rounded-2xl bg-primary/10 text-primary-glow mx-auto flex items-center justify-center">
-                            <Trophy className="w-7 h-7" />
-                        </div>
-                        <div className="text-4xl font-heading font-bold">$1000</div>
-                        <p className="text-muted-foreground">in prizes for winning teams and standout projects.</p>
-                    </CardContent>
-                </Card>
-
-                <Card className="bg-card/50 backdrop-blur-sm border-white/10 hover:border-accent/40 transition-all duration-300 animate-slide-up" style={{ animationDelay: "0.3s" }}>
-                    <CardContent className="p-8 space-y-4 text-center">
-                        <div className="w-14 h-14 rounded-2xl bg-accent/10 text-accent mx-auto flex items-center justify-center">
-                            <ChefHat className="w-7 h-7" />
-                        </div>
-                        <div className="text-4xl font-heading font-bold">Food</div>
-                        <p className="text-muted-foreground">Free meals and snacks to keep teams building all day.</p>
-                    </CardContent>
-                </Card>
-
-                <Card className="bg-card/50 backdrop-blur-sm border-white/10 hover:border-primary/40 transition-all duration-300 animate-slide-up" style={{ animationDelay: "0.45s" }}>
-                    <CardContent className="p-8 space-y-4 text-center">
-                        <div className="w-14 h-14 rounded-2xl bg-primary/10 text-primary-glow mx-auto flex items-center justify-center">
-                            <Network className="w-7 h-7" />
-                        </div>
-                        <div className="text-4xl font-heading font-bold">Network</div>
-                        <p className="text-muted-foreground">Meet mentors, sponsors, judges, and other students.</p>
-                    </CardContent>
-                </Card>
-            </section>
-            <section>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>
-                            What is a Hackathon?
-                        </AccordionTrigger>
-                        <AccordionContent>
-                            A hackathon is an event where students form teams of 3-5 participants to come up with an innovative solution to a real world problem outlined at the start of the event. Teams can compete in one of many tracks, or specific problem areas. Teams will develop a prototype and a pitch for their product and will be judged by industry experts.<br></br><br></br>During the event, there will be a couple of workshops, that allow students to learn more about app-building, entrepreneurship, and can serve as great networking opportunities. Specifically, there will be a beginner workshop at the start of the event that is perfect for students who are unsure about hackathons or programming in general.<br></br><br></br>There will also be food and cash prizes!
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-2">
-                        <AccordionTrigger>
-                            Who should compete? How do I know if this event is right for me?
-                        </AccordionTrigger>
-                        <AccordionContent>
-                            We welcome all middle and high schoolers regardless of interest or skill level. Hackathons are not just computer science competitions; they allow students with all sorts of interests, from history to medicine to business, to explore how they can apply those interests to address real world problems. Hackathons are also a great way to learn foundational AI and programming skills, to meet other students with diverse interests, and to connect with industry experts.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-3">
-                        <AccordionTrigger>
-                            When is the Event? Where is it?
-                        </AccordionTrigger>
-                        <AccordionContent>
-                            The hackathon will take place on Saturday, August 15th, 2026 at the Olathe Health Education Center from 08:00 AM to 06:00 PM.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-4">
-                        <AccordionTrigger>
-                            Can I use AI?
-                        </AccordionTrigger>
-                        <AccordionContent>
-                            Yes! We highly encourage students to leverage AI to help them build their projects. It can significantly expedite the development process, and it's very challenging to build a high-quality prototype in 10 hours without AI. However, it's important to note that AI makes mistakes and the user should still understand their core product and tech stack. It should also not replace the ideation and creativity of the team. Students should be able to explain their product and how it works, even if they used AI to help build it.
-                        </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="item-5">
-                        <AccordionTrigger>
-                            I've never competed in a hackathon or never coded before. Is this event right for me?
-                        </AccordionTrigger>
-                        <AccordionContent>
-                            As this is our first large-scale hackathon, and one of the very first high school hackathons in the Greater Kansas City area, our event is specifically targeted toward beginners and nontechnical students. We want to make sure that all students feel welcome and supported, and that they have a great experience at our event.
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
-            </section>
-            <section className="grid xl:grid-cols-[minmax(0,1fr)_minmax(800px,800px)] gap-8 items-start">
-                <div className="space-y-10">
-                    <div className="text-center max-w-3xl mx-auto space-y-4 lg:text-left lg:mx-0">
-                        <h2 className="text-4xl md:text-5xl font-heading font-bold">
-                            Current <span className="bg-accent bg-clip-text text-transparent">Tracks</span>
-                        </h2>
+        <div
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Summer 2026 hackathon photos"
+            tabIndex={0}
+            className="space-y-3 rounded-2xl border border-white/10 bg-card/50 p-3 sm:p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            onKeyDown={(event) => {
+                if (event.target !== event.currentTarget) return;
+                if (event.key === "ArrowLeft") {
+                    event.preventDefault();
+                    showPhoto(currentIndex - 1);
+                } else if (event.key === "ArrowRight") {
+                    event.preventDefault();
+                    showPhoto(currentIndex + 1);
+                }
+            }}
+        >
+            <div
+                id="summer-2026-current-photo"
+                role="group"
+                aria-label={`Photo ${currentIndex + 1} of ${eventPhotos.length}`}
+                className="relative aspect-video overflow-hidden rounded-xl bg-black"
+            >
+                {failedImages.includes(currentPhoto) ? (
+                    <div className="flex h-full items-center justify-center p-6 text-center text-white" role="status">
+                        This photo could not be loaded.
                     </div>
-
-                    <div className="space-y-6 max-w-3xl mx-auto lg:mx-0">
-                        {trackCards.map((track, index) => {
-                            const Icon = track.icon;
-                            const isPrimary = track.accent === "primary";
-
-                            return (
-                                <Card
-                                    key={track.title}
-                                    className={`bg-card/50 backdrop-blur-sm overflow-hidden transition-all duration-300 animate-slide-up border-white/10 ${isPrimary ? "hover:border-primary/40" : "hover:border-accent/40"}`}
-                                    style={{ animationDelay: `${0.2 + index * 0.15}s` }}
-                                >
-                                    <CardHeader>
-                                        <div className="flex items-center justify-between gap-4">
-                                            <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${isPrimary ? "bg-primary/10 text-primary-glow" : "bg-accent/10 text-accent"}`}>
-                                                <Icon className="w-6 h-6" />
-                                            </div>
-                                            <Badge variant="outline" className="border-white/10 text-foreground/80 text-xs">
-                                                Track
-                                            </Badge>
-                                        </div>
-                                        <CardTitle className="text-2xl font-heading mt-4">{track.title}</CardTitle>
-                                        <CardDescription className="text-sm text-primary-glow">{track.sponsor}</CardDescription>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="text-muted-foreground leading-relaxed">{track.description}</p>
-                                    </CardContent>
-                                </Card>
-                            );
-                        })}
-                    </div>
-                </div>
-
-                <Card className="bg-card/50 backdrop-blur-sm border-white/10 overflow-hidden animate-slide-up sticky top-24" style={{ animationDelay: "0.35s" }}>
-                    <CardHeader>
-                        <CardTitle className="text-2xl font-heading">Register Interest</CardTitle>
-                        <CardDescription>
-                            Use the embedded form below or open it in a new tab.
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                        <div className="rounded-2xl border border-white/10 bg-white/5 overflow-hidden">
-                            <iframe
-                                src={`${formUrl}&embedded=true`}
-                                width="100%"
-                                height="920"
-                                frameBorder="0"
-                                marginHeight={0}
-                                marginWidth={0}
-                                title="YouthHackKC S26 registration form"
-                                className="block"
-                            >
-                                Loading…
-                            </iframe>
-                        </div>
-                        <Button asChild className="w-full">
-                            <a href={formUrl} target="_blank" rel="noopener noreferrer">
-                                Open Registration Form
-                                <ArrowUpRight className="w-4 h-4 ml-2" />
-                            </a>
-                        </Button>
-                    </CardContent>
-                </Card>
-            </section>
+                ) : (
+                    <img
+                        key={currentPhoto}
+                        src={currentPhoto}
+                        alt={`Summer 2026 hackathon photo ${currentIndex + 1}`}
+                        width={4032}
+                        height={2268}
+                        decoding="async"
+                        className="h-full w-full object-contain"
+                        onError={() => markImageFailed(currentPhoto)}
+                    />
+                )}
+                <button type="button" className={`${controlClass} absolute left-2 top-1/2 -translate-y-1/2 sm:left-4`} aria-label="Previous photo" aria-controls="summer-2026-current-photo" onClick={() => showPhoto(currentIndex - 1)}>
+                    <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+                </button>
+                <button type="button" className={`${controlClass} absolute right-2 top-1/2 -translate-y-1/2 sm:right-4`} aria-label="Next photo" aria-controls="summer-2026-current-photo" onClick={() => showPhoto(currentIndex + 1)}>
+                    <ChevronRight className="h-6 w-6" aria-hidden="true" />
+                </button>
+            </div>
+            <p className="text-center text-sm text-muted-foreground" aria-live="polite" aria-atomic="true">{currentIndex + 1} / {eventPhotos.length}</p>
         </div>
     );
 };
+
+const HackathonS26 = () => (
+    <div className="container mx-auto space-y-20 px-6 py-12">
+        <section className="mx-auto max-w-5xl space-y-6 text-center">
+            <Badge variant="outline" className="border-primary/30 px-4 py-1 text-sm text-primary-glow">
+                Summer 2026 Hackathon · Completed
+            </Badge>
+            <h1 className="font-heading text-5xl font-bold leading-tight md:text-7xl">
+                YouthHackKC <span className="bg-primary bg-clip-text text-transparent">S26</span>
+            </h1>
+            <div className="space-y-5 font-body text-xl leading-relaxed text-muted-foreground md:text-2xl">
+                <p>Our Summer 2026 hackathon was our biggest yet, bringing together over 40 participants from across the Kansas City area with support from Garmin, Rebulk, and Sohum Systems LLC.</p>
+                <p>Students built innovative projects across four tracks: Fintech, Biotech, Wellness, and Business Operations.</p>
+                <p>Congratulations to Team BG for taking first place with Protein Explore!</p>
+            </div>
+        </section>
+
+        <section className="space-y-10" aria-labelledby="tracks-heading">
+            <div className="mx-auto max-w-3xl space-y-4 text-center lg:mx-0 lg:text-left">
+                <h2 id="tracks-heading" className="font-heading text-4xl font-bold md:text-5xl">The <span className="bg-accent bg-clip-text text-transparent">Tracks</span></h2>
+                <p className="text-lg text-muted-foreground">Participants chose from four challenge areas and built projects addressing problems within each track.</p>
+            </div>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {trackCards.map((track) => {
+                    const Icon = track.icon;
+                    const isPrimary = track.accent === "primary";
+                    return (
+                        <Card key={track.title} className={`overflow-hidden border-white/10 bg-card/50 backdrop-blur-sm ${isPrimary ? "hover:border-primary/40" : "hover:border-accent/40"}`}>
+                            <CardHeader>
+                                <div className="flex items-center justify-between gap-4">
+                                    <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${isPrimary ? "bg-primary/10 text-primary-glow" : "bg-accent/10 text-accent"}`}><Icon className="h-6 w-6" aria-hidden="true" /></div>
+                                    <Badge variant="outline" className="border-white/10 text-xs text-foreground/80">Track</Badge>
+                                </div>
+                                <CardTitle className="mt-4 font-heading text-2xl">{track.title}</CardTitle>
+                                <CardDescription className="text-sm text-primary-glow">{track.sponsor}</CardDescription>
+                            </CardHeader>
+                            <CardContent><p className="leading-relaxed text-muted-foreground">{track.description}</p></CardContent>
+                        </Card>
+                    );
+                })}
+            </div>
+        </section>
+
+        <section className="space-y-10" aria-labelledby="winners-heading">
+            <div className="mx-auto max-w-3xl space-y-4 text-center lg:mx-0 lg:text-left">
+                <h2 id="winners-heading" className="font-heading text-4xl font-bold md:text-5xl">The <span className="bg-accent bg-clip-text text-transparent">Winners</span></h2>
+                <p className="text-lg text-muted-foreground">Congratulations to our Summer 2026 grand award winners.</p>
+            </div>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                {winnerCards.map((winner) => (
+                    <Card key={winner.place} className={`overflow-hidden border-white/10 bg-card/50 backdrop-blur-sm ${winner.accent === "primary" ? "hover:border-primary/40" : "hover:border-accent/40"}`}>
+                        <CardHeader>
+                            <div className="flex items-center justify-between gap-4">
+                                <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${winner.accent === "primary" ? "bg-primary/10 text-primary-glow" : "bg-accent/10 text-accent"}`}><Trophy className="h-6 w-6" aria-hidden="true" /></div>
+                                <Badge variant="outline" className="border-white/10 text-xs text-foreground/80">{winner.place}</Badge>
+                            </div>
+                            <CardTitle className="mt-4 font-heading text-2xl">{winner.title}</CardTitle>
+                            <CardDescription className="text-primary-glow">{winner.project} · {winner.prize}</CardDescription>
+                        </CardHeader>
+                        <CardContent><p className="leading-relaxed text-muted-foreground">{winner.description}</p></CardContent>
+                    </Card>
+                ))}
+            </div>
+        </section>
+
+        <section className="mx-auto max-w-5xl space-y-6" aria-labelledby="gallery-heading">
+            <div className="space-y-3 text-center">
+                <h2 id="gallery-heading" className="font-heading text-4xl font-bold md:text-5xl">Event <span className="bg-primary bg-clip-text text-transparent">Photos</span></h2>
+                <p className="text-lg text-muted-foreground">Photos from our Summer 2026 hackathon.</p>
+            </div>
+            <EventGallery />
+        </section>
+
+        <section className="space-y-5 text-center" aria-labelledby="sponsors-heading">
+            <Sponsors title="Huge thanks to our sponsors!"/>
+        </section>
+    </div>
+);
 
 export default HackathonS26;
