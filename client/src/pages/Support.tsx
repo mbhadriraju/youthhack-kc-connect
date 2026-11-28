@@ -143,6 +143,7 @@ const Support = () => {
                         <CardTitle className="text-3xl font-heading">Partner with Us</CardTitle>
                         <CardDescription className="text-lg">
                             Invest in the future of technology in Kansas City.
+                            <br></br>EIN: <u>43-3188050</u>
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-6 flex-grow">

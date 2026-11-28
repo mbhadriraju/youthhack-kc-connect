@@ -12,7 +12,8 @@ const Footer = () => {
                             <span className="font-heading font-bold text-xl">YouthHackKC</span>
                         </div>
                         <p className="text-sm text-muted-foreground">
-                            Empowering Kansas City's next generation of tech leaders through accessible CS education.
+                            Empowering Kansas City's next generation of entrepreneurial leaders.<br></br>
+                            EIN: 43-3188050
                         </p>
                     </div>
 
