@@ -20,7 +20,6 @@ const Header = () => {
 
     const navLinks = [
         { name: "Home", path: "/" },
-        { name: "2026 NASA Space Apps Challenge", path: "/nasahackathon" },
         { name: "About", path: "/about" },
         { name: "Opportunities", path: "/opportunities" },,
         { name: "Support YHKC", path: "/support" },

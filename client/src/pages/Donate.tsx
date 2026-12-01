@@ -111,7 +111,7 @@ const Donate = () => {
                     Make a <span className="bg-primary bg-clip-text text-transparent">Donation</span>
                 </h1>
                 <p className="text-xl text-muted-foreground max-w-2xl mx-auto font-body">
-                    Help fund YouthHackKC S26 in early-mid August 2026, including prizes, meals, workshop materials, and student-built projects.
+                    Help YouthHackKC maintain liquidity for long-term planning, larger hackathons, and expanded tutoring programs.
                 </p>
             </div>
 
@@ -122,7 +122,7 @@ const Donate = () => {
                     </div>
                     <CardTitle className="text-3xl font-heading">Support Our Mission</CardTitle>
                     <CardDescription className="text-md">
-                        We're partially funded by sponsors such as Garmin and C2FO. However, we're also looking for donations to fully cover key expenses. <br></br>Donations run through Hack Club Bank, our 501(c)(3) fiscal sponsor.
+                        We're partially funded by sponsors such as Garmin and Rebulk for specific hackathons. However, we're also looking for donations to fully cover other key expenses. <br></br>Donations run through Hack Club Bank, our 501(c)(3) fiscal sponsor.
                     </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-8 p-8">
@@ -139,10 +139,6 @@ const Donate = () => {
                     <div className="rounded-2xl border border-primary/20 bg-primary/5 p-5 space-y-4">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                             <div>
-                                <div className="flex items-center gap-2 text-sm text-primary-glow">
-                                    <Trophy className="w-4 h-4" />
-                                    Summer 2026 fundraising
-                                </div>
                                 <div className="mt-2 text-4xl font-heading font-bold">
                                     {!isLoading && !isError ? formatCurrency(totalRaisedCents) : "$0"}
                                 </div>
@@ -253,19 +249,19 @@ const Donate = () => {
                         <div className="grid sm:grid-cols-2 gap-4">
                             <div className="flex items-center gap-2 text-sm text-foreground/80">
                                 <CheckCircle className="w-4 h-4 text-primary-glow" />
-                                Hackathon Prizes & Swag
+                                Hackathon Prizes, Swag, Equipment, and Venue Fees
                             </div>
                             <div className="flex items-center gap-2 text-sm text-foreground/80">
                                 <CheckCircle className="w-4 h-4 text-primary-glow" />
-                                Event Venue & Food
+                                Hosting, Nonprofit, and Other Administrative Costs
                             </div>
                             <div className="flex items-center gap-2 text-sm text-foreground/80">
                                 <CheckCircle className="w-4 h-4 text-primary-glow" />
-                                Workshop Materials
+                                Educational Materials and Software
                             </div>
                             <div className="flex items-center gap-2 text-sm text-foreground/80">
                                 <CheckCircle className="w-4 h-4 text-primary-glow" />
-                                Operational Costs
+                                Marketing and Outreach Costs
                             </div>
                         </div>
                     </div>

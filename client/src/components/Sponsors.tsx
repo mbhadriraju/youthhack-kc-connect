@@ -37,7 +37,7 @@ const Sponsors = ({ title }) => {
                 </div>
 
                 <p className="text-xl text-muted-foreground max-w-5xl mx-auto">
-                    We are currently looking for sponsors to help us empower the next generation of tech leaders.
+                    We are currently looking for sponsors and partners to help us empower the next generation of tech leaders.
                 </p>
 
                 <Link to="/support">

@@ -148,7 +148,7 @@ const Support = () => {
                     </CardHeader>
                     <CardContent className="space-y-6 flex-grow">
                         <p className="text-muted-foreground font-body leading-relaxed">
-                            We rely on the support of sponsors to keep our events free and accessible for all students. Reach out to discuss sponsorship opportunities.
+                            We rely on the support of sponsors to keep our events free and accessible for all students. Reach out to discuss sponsorship and/or partnership opportunities.
                         </p>
 
                         <form className="space-y-4" onSubmit={handleSubmit} enctype="multipart/form-data">

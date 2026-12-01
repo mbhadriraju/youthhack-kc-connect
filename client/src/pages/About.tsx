@@ -28,32 +28,28 @@ const About = () => {
                     {/* Madhava */}
                     <Card className="bg-card/50 backdrop-blur-sm border-primary/20 hover:border-primary/50 transition-all duration-300 hover:shadow-glow group animate-slide-up" style={{ animationDelay: '0.2s' }}>
                         <CardContent className="p-8 space-y-6">
-                            <div className="space-y-2">
-                                <div className="flex items-center gap-3 mb-2">
-                                    <div className="p-2 rounded-full bg-primary/10 text-primary-glow">
-                                        <Rocket className="w-6 h-6" />
-                                    </div>
-                                    <Badge variant="outline" className="text-primary-glow border-primary/20">Cofounder & President</Badge>
+                            <div className="columns-2 space-y-2">
+                                <div className="flex-col">
+                                    <h3 className="text-3xl font-heading font-bold">Madhava Bhadriraju</h3>
+                                    <h5 className="text-l mt-3 font-heading text-primary">Cofounder and President</h5>
                                 </div>
-                                <h3 className="text-3xl font-heading font-bold">Madhava Bhadriraju</h3>
+                                <img src="/Headshots/Madhava.jpeg" width="150px" className="rounded-full ml-auto"></img>
                             </div>
-
                             <p className="text-muted-foreground leading-relaxed">
-                                An experienced developer and researcher, Madhava has seen firsthand the barriers to entry for hackathons. He is currently conducting astrophysics research leveraging Deep Learning and is cofounding a startup using his coding skills.
+                                An aspiring technical entrepreneur, Madhava has seen firsthand the barriers to entry for high school students. He conducts deep learning research on pulsar signals, and is passionate about building computational tools that solve real problems.
                             </p>
-
                             <div className="space-y-3">
                                 <div className="flex items-center gap-3 text-sm text-muted-foreground">
                                     <Trophy className="w-4 h-4 text-accent" />
-                                    <span>HackKU & USACO</span>
+                                    <span>HackKU Collegiate Track 3rd Place</span>
                                 </div>
                                 <div className="flex items-center gap-3 text-sm text-muted-foreground">
                                     <Brain className="w-4 h-4 text-accent" />
-                                    <span>Data Science & Deep Learning Research</span>
+                                    <span>IEEE Accepted Applied ML Research</span>
                                 </div>
                                 <div className="flex items-center gap-3 text-sm text-muted-foreground">
                                     <Briefcase className="w-4 h-4 text-accent" />
-                                    <span>Working with YC-backed company</span>
+                                    <span>Engineering Intern at YC-backed startup</span>
                                 </div>
                             </div>
                         </CardContent>
@@ -62,14 +58,12 @@ const About = () => {
                     {/* Smayan */}
                     <Card className="bg-card/50 backdrop-blur-sm border-primary/20 hover:border-primary/50 transition-all duration-300 hover:shadow-glow group animate-slide-up" style={{ animationDelay: '0.4s' }}>
                         <CardContent className="p-8 space-y-6">
-                            <div className="space-y-2">
-                                <div className="flex items-center gap-3 mb-2">
-                                    <div className="p-2 rounded-full bg-primary/10 text-primary-glow">
-                                        <Code className="w-6 h-6" />
-                                    </div>
-                                    <Badge variant="outline" className="text-primary-glow border-primary/20">Cofounder & Copresident</Badge>
+                            <div className="columns-2 space-y-2">
+                                <div className="flex-col">
+                                    <h3 className="text-3xl font-heading font-bold">Smayan Khot</h3>
+                                    <h5 className="text-l mt-3 font-heading text-primary">Cofounder and Vice President</h5>
                                 </div>
-                                <h3 className="text-3xl font-heading font-bold">Smayan Khot</h3>
+                                <img src="/Headshots/Smayan.png" width="150px" className="rounded-full ml-auto"></img>
                             </div>
 
                             <p className="text-muted-foreground leading-relaxed">
